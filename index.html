@@ -1,1569 +1,326 @@
 
-
 <!DOCTYPE html>
-
 <html lang="fa" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
 <meta name="theme-color" content="#070b16">
-
 <title>KAIRO — فضای شخصی تو</title>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 
 <style>
-
 :root{
-
- --bg:#070b16;
-
- --panel:rgba(17,34,57,.67);
-
- --line:rgba(160,211,255,.16);
-
- --blue:#39aaff;
-
- --cyan:#75eaff;
-
- --text:#f1f8ff;
-
- --muted:#91a7c4;
-
+ --bg:#070b16;--panel:rgba(17,34,57,.67);
+ --line:rgba(160,211,255,.16);--blue:#39aaff;
+ --cyan:#75eaff;--text:#f1f8ff;--muted:#91a7c4;
 }
-
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
-
  margin:0;min-height:100vh;color:var(--text);
-
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
-
  background:
-
  radial-gradient(ellipse at 5% 0%,#14518b55,transparent 36%),
-
  radial-gradient(ellipse at 100% 32%,#087b8950,transparent 34%),
-
- radial-gradient(ellipse at 50% 100%,#102d5844,transparent 45%),
-
- var(--bg);
-
- background-attachment:fixed;
-
- overflow-x:hidden;
-
+ radial-gradient(ellipse at 50% 100%,#102d5844,transparent 45%),var(--bg);
+ background-attachment:fixed;overflow-x:hidden;
 }
-
 button,input,textarea,select{font:inherit;color:inherit}
-
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
-
  outline:2px solid var(--cyan);outline-offset:3px
-
 }
-
-/* Animated background */
-
 body::before,body::after{
-
- content:"";position:fixed;z-index:-1;
-
- width:280px;height:280px;border-radius:50%;
-
- filter:blur(75px);pointer-events:none;opacity:.24;
-
+ content:"";position:fixed;z-index:-1;width:280px;height:280px;
+ border-radius:50%;filter:blur(75px);pointer-events:none;opacity:.24;
  animation:orbFloat 13s ease-in-out infinite alternate;
-
 }
-
-body::before{
-
- background:#168dff;top:10%;left:-140px;
-
-}
-
-body::after{
-
- background:#00c9c9;right:-145px;bottom:8%;
-
- animation-delay:-6s;
-
-}
-
-@keyframes orbFloat{
-
- from{transform:translate3d(0,0,0) scale(.9)}
-
- to{transform:translate3d(50px,-40px,0) scale(1.2)}
-
-}
-
+body::before{background:#168dff;top:10%;left:-140px}
+body::after{background:#00c9c9;right:-145px;bottom:8%;animation-delay:-6s}
+@keyframes orbFloat{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(50px,-40px,0) scale(1.2)}}
 .app{width:min(100%,760px);margin:auto;padding:20px 16px 125px}
-
 .glass{
-
  background:linear-gradient(145deg,rgba(40,70,105,.48),rgba(8,19,37,.78));
-
- border:1px solid var(--line);
-
- box-shadow:0 16px 45px #0005,inset 0 1px 0 #ffffff17;
-
+ border:1px solid var(--line);box-shadow:0 16px 45px #0005,inset 0 1px 0 #ffffff17;
  backdrop-filter:blur(28px) saturate(165%);
-
- -webkit-backdrop-filter:blur(28px) saturate(165%);
-
- border-radius:25px;
-
+ -webkit-backdrop-filter:blur(28px) saturate(165%);border-radius:25px;
 }
-
 header{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 25px}
-
 .brand{display:flex;align-items:center;gap:12px}
-
 .logo{
-
  width:49px;height:49px;border-radius:17px;display:grid;place-items:center;
-
  color:#bafaff;font-size:26px;font-weight:900;
-
  background:linear-gradient(145deg,#1765a8,#0b1c34 65%,#087d8d);
-
- border:1px solid #7beaff66;
-
- box-shadow:0 0 30px #168cff38,inset 0 0 18px #8ceaff25;
-
+ border:1px solid #7beaff66;box-shadow:0 0 30px #168cff38,inset 0 0 18px #8ceaff25;
  animation:logoPulse 4s ease-in-out infinite;
-
 }
-
-@keyframes logoPulse{
-
- 50%{box-shadow:0 0 38px #168cff66,inset 0 0 22px #8ceaff35}
-
-}
-
+@keyframes logoPulse{50%{box-shadow:0 0 38px #168cff66,inset 0 0 22px #8ceaff35}}
 .brand h1{font-size:23px;letter-spacing:4px;margin:0}
-
 .brand small{font-size:9px;color:var(--muted);letter-spacing:2px}
-
-.iconbtn{
-
- width:43px;height:43px;border-radius:15px;
-
- border:1px solid var(--line);background:#ffffff09;
-
- display:grid;place-items:center;color:var(--cyan);
-
-}
-
+.iconbtn{width:43px;height:43px;border-radius:15px;border:1px solid var(--line);background:#ffffff09;display:grid;place-items:center;color:var(--cyan)}
 .iconbtn svg{width:21px;height:21px}
-
-.hero{
-
- padding:25px;position:relative;overflow:hidden;isolation:isolate;
-
-}
-
+.hero{padding:25px;position:relative;overflow:hidden;isolation:isolate}
 .hero:before{
-
- content:"";position:absolute;z-index:-1;
-
- width:220px;height:220px;border-radius:50%;
-
- background:#168dff28;filter:blur(45px);
-
- left:-80px;top:-105px;
-
+ content:"";position:absolute;z-index:-1;width:220px;height:220px;border-radius:50%;
+ background:#168dff28;filter:blur(45px);left:-80px;top:-105px;
  animation:heroGlow 7s ease-in-out infinite alternate;
-
 }
-
-.hero:after{
-
- content:"";position:absolute;z-index:-1;
-
- width:130px;height:130px;border-radius:50%;
-
- background:#11c9d51c;filter:blur(40px);
-
- right:-65px;bottom:-80px;
-
-}
-
-@keyframes heroGlow{
-
- to{transform:translate(35px,25px) scale(1.25)}
-
-}
-
+.hero:after{content:"";position:absolute;z-index:-1;width:130px;height:130px;border-radius:50%;background:#11c9d51c;filter:blur(40px);right:-65px;bottom:-80px}
+@keyframes heroGlow{to{transform:translate(35px,25px) scale(1.25)}}
 .eyebrow{font-size:12px;color:var(--cyan);letter-spacing:.3px}
-
 .hero h2{font-size:27px;margin:12px 0 6px}
-
 .muted{color:var(--muted)}
-
-.clock{
-
- font-size:42px;font-weight:750;margin-top:18px;
-
- direction:ltr;text-align:right;letter-spacing:1px;
-
- text-shadow:0 0 24px #48baff35;
-
-}
-
-.section{
-
- display:flex;justify-content:space-between;align-items:center;
-
- margin:27px 3px 13px;
-
-}
-
+.clock{font-size:42px;font-weight:750;margin-top:18px;direction:ltr;text-align:right;letter-spacing:1px;text-shadow:0 0 24px #48baff35}
+.section{display:flex;justify-content:space-between;align-items:center;margin:27px 3px 13px}
 .section h3{font-size:16px;margin:0}
-
 .section small{font-size:11px;color:var(--muted)}
-
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-
-.tile{
-
- min-height:125px;padding:17px;text-align:right;position:relative;
-
- overflow:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),
-
- border-color .3s,box-shadow .3s;
-
-}
-
-.tile:before{
-
- content:"";position:absolute;inset:auto -25px -65px auto;
-
- width:120px;height:120px;border-radius:50%;
-
- background:#1b9dff17;filter:blur(25px);
-
-}
-
-.tile:after,.panel:after{
-
- content:"";position:absolute;inset:0;pointer-events:none;
-
- background:linear-gradient(115deg,transparent 25%,#ffffff12 45%,transparent 65%);
-
- transform:translateX(-130%);transition:transform .8s ease;
-
-}
-
+.tile{min-height:125px;padding:17px;text-align:right;position:relative;overflow:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.tile:before{content:"";position:absolute;inset:auto -25px -65px auto;width:120px;height:120px;border-radius:50%;background:#1b9dff17;filter:blur(25px)}
+.tile:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffff12 45%,transparent 65%);transform:translateX(-130%);transition:transform .8s ease}
 .tile:hover:after,.panel:hover:after{transform:translateX(130%)}
-
 .tile:active{transform:scale(.94);box-shadow:0 0 30px #35aaff35}
-
-.tile .ico{
-
- width:43px;height:43px;border-radius:15px;
-
- display:grid;place-items:center;margin-bottom:12px;
-
- color:var(--cyan);
-
- background:linear-gradient(145deg,#2479b944,#173a5d55);
-
- border:1px solid #8bdcff25;
-
- box-shadow:inset 0 1px 0 #ffffff15;
-
-}
-
+.tile .ico{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;margin-bottom:12px;color:var(--cyan);background:linear-gradient(145deg,#2479b944,#173a5d55);border:1px solid #8bdcff25;box-shadow:inset 0 1px 0 #ffffff15}
 .tile .ico svg{width:23px;height:23px}
-
 .tile b{display:block;font-size:14px}
-
 .tile small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-
 .view{display:none}
-
 .view.active{display:block;animation:pageIn .42s cubic-bezier(.16,1,.3,1)}
-
-@keyframes pageIn{
-
- from{opacity:0;transform:translateY(15px);filter:blur(4px)}
-
- to{opacity:1;transform:none;filter:blur(0)}
-
-}
-
+@keyframes pageIn{from{opacity:0;transform:translateY(15px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
 .panel{padding:18px;margin-top:12px;position:relative;overflow:hidden}
-
-input,textarea,select{
-
- width:100%;padding:13px;border-radius:14px;
-
- background:#08172b;border:1px solid var(--line);
-
-}
-
+input,textarea,select{width:100%;padding:13px;border-radius:14px;background:#08172b;border:1px solid var(--line)}
 input::placeholder,textarea::placeholder{color:#7189a8}
-
 textarea{min-height:100px;resize:vertical}
-
 .row{display:flex;gap:9px;align-items:center}
-
 .row>*{min-width:0}
-
-.btn,.ghost{
-
- padding:11px 15px;border-radius:14px;
-
- border:1px solid var(--line);transition:.2s;white-space:nowrap;
-
-}
-
-.btn{
-
- background:linear-gradient(130deg,#1685d5,#087eaa);
-
- box-shadow:0 5px 20px #087ec522;
-
-}
-
+.btn,.ghost{padding:11px 15px;border-radius:14px;border:1px solid var(--line);transition:.2s;white-space:nowrap}
+.btn{background:linear-gradient(130deg,#1685d5,#087eaa);box-shadow:0 5px 20px #087ec522}
 .ghost{background:#ffffff09}
-
 .btn:active,.ghost:active{transform:scale(.94);filter:brightness(1.3)}
-
 .nav{
-
- position:fixed;z-index:20;
-
- bottom:calc(11px + env(safe-area-inset-bottom));
-
- left:12px;right:12px;
-
- max-width:736px;margin:auto;padding:8px;
-
- border:1px solid rgba(155,215,255,.23);
-
- border-radius:29px;
-
- background:
-
- radial-gradient(ellipse at 50% 0%,rgba(75,170,255,.19),transparent 65%),
-
- linear-gradient(145deg,rgba(30,58,91,.86),rgba(7,17,34,.94));
-
- backdrop-filter:blur(40px) saturate(190%);
-
- -webkit-backdrop-filter:blur(40px) saturate(190%);
-
- box-shadow:0 18px 55px #0009,0 0 35px #168cff15,
-
- inset 0 1px 1px #ffffff30,inset 0 -1px 0 #0006;
-
- overflow:hidden;
-
+ position:fixed;z-index:20;bottom:calc(11px + env(safe-area-inset-bottom));
+ left:12px;right:12px;max-width:736px;margin:auto;padding:8px;
+ border:1px solid rgba(155,215,255,.23);border-radius:29px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(75,170,255,.19),transparent 65%),linear-gradient(145deg,rgba(30,58,91,.86),rgba(7,17,34,.94));
+ backdrop-filter:blur(40px) saturate(190%);-webkit-backdrop-filter:blur(40px) saturate(190%);
+ box-shadow:0 18px 55px #0009,0 0 35px #168cff15,inset 0 1px 1px #ffffff30,inset 0 -1px 0 #0006;overflow:hidden;
 }
-
-.nav:before{
-
- content:"";position:absolute;inset:1px;border-radius:28px;
-
- pointer-events:none;
-
- background:linear-gradient(115deg,#ffffff12,transparent 38%,#57beff09);
-
-}
-
+.nav:before{content:"";position:absolute;inset:1px;border-radius:28px;pointer-events:none;background:linear-gradient(115deg,#ffffff12,transparent 38%,#57beff09)}
 .navin{display:flex;justify-content:space-around;align-items:center;gap:4px;position:relative}
-
-.nav button{
-
- position:relative;z-index:2;flex:1;min-width:0;min-height:65px;
-
- border:1px solid transparent;background:transparent;
-
- color:#91a9c7;padding:8px 2px 7px;border-radius:20px;
-
- display:flex;flex-direction:column;align-items:center;justify-content:center;
-
- gap:5px;font-size:10px;font-weight:600;
-
- transition:color .3s,transform .3s,background .3s,border-color .3s,box-shadow .3s;
-
-}
-
-.nav button svg{
-
- width:24px;height:24px;stroke:currentColor;fill:none;
-
- stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
-
- transition:transform .3s,filter .3s;
-
-}
-
-.nav button.active{
-
- color:#8cecff;
-
- background:linear-gradient(145deg,#48aeff2c,#1d6fb11c);
-
- border-color:#84dcff40;
-
- box-shadow:inset 0 1px 0 #ffffff20,0 0 24px #289eff20;
-
- animation:activeTab .35s cubic-bezier(.2,.8,.2,1);
-
-}
-
-.nav button.active svg{
-
- transform:translateY(-2px) scale(1.08);
-
- filter:drop-shadow(0 0 7px #5adcffbb);
-
-}
-
-.nav button.active:after{
-
- content:"";position:absolute;bottom:3px;width:16px;height:3px;
-
- border-radius:10px;background:var(--cyan);box-shadow:0 0 12px #42caff;
-
- animation:navGlow .3s ease;
-
-}
-
+.nav button{position:relative;z-index:2;flex:1;min-width:0;min-height:65px;border:1px solid transparent;background:transparent;color:#91a9c7;padding:8px 2px 7px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:600;transition:color .3s,transform .3s,background .3s,border-color .3s,box-shadow .3s}
+.nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s,filter .3s}
+.nav button.active{color:#8cecff;background:linear-gradient(145deg,#48aeff2c,#1d6fb11c);border-color:#84dcff40;box-shadow:inset 0 1px 0 #ffffff20,0 0 24px #289eff20;animation:activeTab .35s cubic-bezier(.2,.8,.2,1)}
+.nav button.active svg{transform:translateY(-2px) scale(1.08);filter:drop-shadow(0 0 7px #5adcffbb)}
+.nav button.active:after{content:"";position:absolute;bottom:3px;width:16px;height:3px;border-radius:10px;background:var(--cyan);box-shadow:0 0 12px #42caff;animation:navGlow .3s ease}
 .nav button:active{transform:scale(.92)}
-
 @keyframes navGlow{from{width:3px;opacity:.3}to{width:16px;opacity:1}}
-
-@keyframes activeTab{
-
- 0%{transform:scale(.88)}
-
- 65%{transform:scale(1.06)}
-
- 100%{transform:scale(1)}
-
-}
-
+@keyframes activeTab{0%{transform:scale(.88)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
 .week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-
 .week div{padding:9px 0;color:var(--muted);font-size:11px}
-
-.day{
-
- min-height:42px;border:1px solid transparent;border-radius:12px;
-
- background:#ffffff08;font-size:13px;
-
- transition:.2s;
-
-}
-
+.day{min-height:42px;border:1px solid transparent;border-radius:12px;background:#ffffff08;font-size:13px;transition:.2s}
 .day:active{transform:scale(.88)}
-
 .day.today{border-color:var(--cyan);color:var(--cyan)}
-
 .day.selected{background:#168bdb66;border-color:#65caff;box-shadow:0 0 15px #168bdb33}
-
 .day.has{box-shadow:inset 0 -3px #54dfff}
-
 .calendarHead{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
-
 .list{display:grid;gap:9px}
-
-.item{
-
- display:flex;gap:10px;align-items:center;padding:12px;
-
- border:1px solid var(--line);border-radius:14px;background:#ffffff08;
-
- animation:pageIn .3s ease;
-
-}
-
+.item{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;animation:pageIn .3s ease}
 .item .grow{flex:1;overflow-wrap:anywhere}
-
-.danger{
-
- border:1px solid #ff647755;background:#ff456411;
-
- color:#ff9baa;border-radius:10px;padding:8px;
-
-}
-
+.danger{border:1px solid #ff647755;background:#ff456411;color:#ff9baa;border-radius:10px;padding:8px}
 .calc{max-width:410px;margin:auto}
-
-.display{
-
- min-height:105px;padding:22px;text-align:left;direction:ltr;
-
- display:flex;align-items:end;justify-content:end;font-size:35px;
-
- overflow:hidden;word-break:break-all;
-
-}
-
+.display{min-height:105px;padding:22px;text-align:left;direction:ltr;display:flex;align-items:end;justify-content:end;font-size:35px;overflow:hidden;word-break:break-all}
 .calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
-
-.key{
-
- min-height:60px;border-radius:18px;border:1px solid #9dcfff25;
-
- background:linear-gradient(145deg,#1b2b45ee,#0c172aee);
-
- font-size:20px;transition:transform .12s,filter .12s,box-shadow .12s;
-
-}
-
+.key{min-height:60px;border-radius:18px;border:1px solid #9dcfff25;background:linear-gradient(145deg,#1b2b45ee,#0c172aee);font-size:20px;transition:transform .12s,filter .12s,box-shadow .12s}
 .key:active{transform:scale(.88);filter:brightness(1.6);box-shadow:0 0 25px #1a9cff66}
-
 .key.op{color:var(--cyan)}
-
 .key.eq{background:linear-gradient(135deg,#168ee9,#13b9cb);color:#00111e;font-weight:900}
-
 .key.wide{grid-column:span 2}
-
 .game{text-align:center;padding:20px}
-
 .big{font-size:42px;color:var(--cyan);margin:14px}
-
 .gamegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
-
-.memory{
-
- aspect-ratio:1;border:1px solid var(--line);border-radius:15px;
-
- background:linear-gradient(145deg,#193a5d,#0c1729);font-size:26px;
-
- transition:transform .25s,background .25s;
-
-}
-
+.memory{aspect-ratio:1;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#193a5d,#0c1729);font-size:26px;transition:transform .25s,background .25s}
 .memory:active{transform:scale(.91)}
-
 .result{font-size:21px;color:var(--cyan);margin:12px 0;overflow-wrap:anywhere}
-
-.toast{
-
- position:fixed;z-index:40;bottom:105px;left:50%;
-
- transform:translate(-50%,18px);opacity:0;pointer-events:none;
-
- background:linear-gradient(135deg,#1b4164,#10243c);
-
- border:1px solid var(--line);padding:12px 18px;
-
- border-radius:16px;transition:.25s;max-width:90%;text-align:center;
-
-}
-
+.toast{position:fixed;z-index:40;bottom:105px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:linear-gradient(135deg,#1b4164,#10243c);border:1px solid var(--line);padding:12px 18px;border-radius:16px;transition:.25s;max-width:90%;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-
-.footer{
-
- text-align:center;padding:28px 0 5px;
-
- color:#7892b1;font-size:10px;letter-spacing:.5px;opacity:.8;
-
-}
-
+.footer{text-align:center;padding:28px 0 5px;color:#7892b1;font-size:10px;letter-spacing:.5px;opacity:.8}
 .footer span{color:#8bdfff}
-
-/* Touch ripple and floating particles */
-
-.ripple{
-
- position:absolute;border-radius:50%;
-
- background:#b9f4ff55;transform:scale(0);
-
- animation:ripple .65s ease-out;pointer-events:none;
-
-}
-
+.ripple{position:absolute;border-radius:50%;background:#b9f4ff55;transform:scale(0);animation:ripple .65s ease-out;pointer-events:none}
 @keyframes ripple{to{transform:scale(4);opacity:0}}
-
-.particle{
-
- position:fixed;z-index:100;pointer-events:none;
-
- width:5px;height:5px;border-radius:50%;
-
- background:#83eaff;box-shadow:0 0 12px #42caff;
-
- animation:particleFly .7s ease-out forwards;
-
-}
-
-@keyframes particleFly{
-
- to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}
-
-}
-
+.particle{position:fixed;z-index:100;pointer-events:none;width:5px;height:5px;border-radius:50%;background:#83eaff;box-shadow:0 0 12px #42caff;animation:particleFly .7s ease-out forwards}
+@keyframes particleFly{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
 @media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
-
-@media(max-width:370px){
-
- .app{padding-left:12px;padding-right:12px}
-
- .nav{left:7px;right:7px;padding:6px}
-
- .nav button{min-height:62px;font-size:9px}
-
- .nav button svg{width:22px;height:22px}
-
- .clock{font-size:36px}
-
-}
-
-@media(prefers-reduced-motion:reduce){
-
- *,*:before,*:after{
-
-  animation:none!important;transition:none!important;scroll-behavior:auto!important
-
- }
-
-}
-
+@media(max-width:370px){.app{padding-left:12px;padding-right:12px}.nav{left:7px;right:7px;padding:6px}.nav button{min-height:62px;font-size:9px}.nav button svg{width:22px;height:22px}.clock{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-
 </head>
-
 <body>
-
 <div class="app">
-
 <header>
-
  <div class="brand">
-
   <div class="logo">K</div>
-
   <div><h1>KAIRO</h1><small>YOUR PERSONAL SPACE</small></div>
-
  </div>
-
  <button class="iconbtn" onclick="toast('به KAIRO خوش اومدی ✦')" aria-label="درباره KAIRO">
-
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-
-   <path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/>
-
-  </svg>
-
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
  </button>
-
 </header>
-
 <main>
-
 <section id="home" class="view active">
-
- <div class="glass hero">
-
-  <div class="eyebrow">فضای شخصی تو</div>
-
-  <h2>سلام! خوش اومدی</h2>
-
-  <div class="muted" id="today">در حال بارگذاری تاریخ...</div>
-
-  <div class="clock" id="clock">--:--:--</div>
-
- </div>
-
+ <div class="glass hero"><div class="eyebrow">فضای شخصی تو</div><h2>سلام! خوش اومدی</h2><div class="muted" id="today">در حال بارگذاری تاریخ...</div><div class="clock" id="clock">--:--:--</div></div>
  <div class="section"><h3>دسترسی سریع</h3><small>ابزارهای KAIRO</small></div>
-
  <div class="grid">
-
-  <button class="glass tile" onclick="go('calendar')">
-
-   <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></div>
-
-   <b>تقویم شمسی</b><small>تاریخ و رویدادها</small>
-
-  </button>
-
-  <button class="glass tile" onclick="go('calculator')">
-
-   <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/></svg></div>
-
-   <b>ماشین‌حساب</b><small>محاسبات سریع</small>
-
-  </button>
-
-  <button class="glass tile" onclick="go('weather')">
-
-   <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18h11a4 4 0 0 0 .4-8A6 6 0 0 0 6 8a5 5 0 0 0 0 10Z"/><path d="m9 21 1-2m4 2 1-2"/></svg></div>
-
-   <b>هواشناسی</b><small>وضعیت آب‌وهوا</small>
-
-  </button>
-
-  <button class="glass tile" onclick="go('tools')">
-
-   <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 6a5 5 0 0 0-6.5 6.5L3 17l4 4 4.5-4.5A5 5 0 0 0 18 10l-3 3-4-4z"/></svg></div>
-
-   <b>ابزارها</b><small>تایمر و تبدیل واحد</small>
-
-  </button>
-
-  <button class="glass tile" onclick="go('fun')">
-
-   <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg></div>
-
-   <b>سرگرمی</b><small>بازی‌های جذاب</small>
-
-  </button>
-
-  <button class="glass tile" onclick="go('notes')">
-
-   <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg></div>
-
-   <b>یادداشت‌ها</b><small>ایده‌ها و کارها</small>
-
-  </button>
-
+  <button class="glass tile" onclick="go('calendar')"><div class="ico">▦</div><b>تقویم شمسی</b><small>تاریخ و رویدادها</small></button>
+  <button class="glass tile" onclick="go('calculator')"><div class="ico">＋</div><b>ماشین‌حساب</b><small>محاسبات سریع</small></button>
+  <button class="glass tile" onclick="go('weather')"><div class="ico">☁</div><b>هواشناسی</b><small>وضعیت آب‌وهوا</small></button>
+  <button class="glass tile" onclick="go('tools')"><div class="ico">⚙</div><b>ابزارها</b><small>تایمر و تبدیل واحد</small></button>
+  <button class="glass tile" onclick="go('fun')"><div class="ico">✦</div><b>سرگرمی</b><small>بازی‌های جذاب</small></button>
+  <button class="glass tile" onclick="go('notes')"><div class="ico">▤</div><b>یادداشت‌ها</b><small>ایده‌ها و کارها</small></button>
  </div>
-
  <div class="section"><h3>یک یادآوری</h3><small>برای امروز</small></div>
-
  <div class="glass panel muted">هر روز یک قدم کوچک؛ همین کافیه. ✦</div>
-
 </section>
-
 <section id="calendar" class="view">
-
  <div class="section"><h3>تقویم شمسی</h3><small>هجری شمسی</small></div>
-
  <div class="glass panel">
-
-  <div class="calendarHead">
-
-   <button class="ghost" onclick="monthChange(-1)">‹</button>
-
-   <b id="monthTitle">—</b>
-
-   <button class="ghost" onclick="monthChange(1)">›</button>
-
-  </div>
-
+  <div class="calendarHead"><button class="ghost" onclick="monthChange(-1)">‹</button><b id="monthTitle">—</b><button class="ghost" onclick="monthChange(1)">›</button></div>
   <div class="week" id="week"></div><div class="days" id="days"></div>
-
   <div class="section"><h3 id="selectedTitle">رویدادها</h3><small id="gregDate"></small></div>
-
   <div class="row"><input id="eventText" placeholder="رویداد جدید..."><button class="btn" onclick="addEvent()">ثبت</button></div>
-
   <div class="list" id="eventList" style="margin-top:12px"></div>
-
  </div>
-
 </section>
-
 <section id="calculator" class="view">
-
  <div class="section"><h3>ماشین‌حساب KAIRO</h3><small>نسخه علمی</small></div>
-
- <div class="glass panel calc">
-
-  <div class="glass display" id="display">0</div>
-
-  <div class="calcgrid" id="calcKeys"></div>
-
-  <button class="ghost" style="margin-top:12px" onclick="toggleSci()">حالت علمی</button>
-
- </div>
-
+ <div class="glass panel calc"><div class="glass display" id="display">0</div><div class="calcgrid" id="calcKeys"></div><button class="ghost" style="margin-top:12px" onclick="toggleSci()">حالت علمی</button></div>
 </section>
-
 <section id="weather" class="view">
-
  <div class="section"><h3>هواشناسی</h3><small>وضعیت آب‌وهوا</small></div>
-
- <div class="glass panel">
-
-  <div class="row"><input id="city" placeholder="نام شهر"><button class="btn" onclick="weather()">بررسی</button></div>
-
-  <div class="game" id="weatherOut"><div class="big">☁️</div><p class="muted">برای نمایش پیش‌بینی زنده، اتصال سرویس هواشناسی لازم است.</p></div>
-
- </div>
-
+ <div class="glass panel"><div class="row"><input id="city" placeholder="نام شهر"><button class="btn" onclick="weather()">بررسی</button></div><div class="game" id="weatherOut"><div class="big">☁️</div><p class="muted">برای نمایش پیش‌بینی زنده، اتصال سرویس هواشناسی لازم است.</p></div></div>
 </section>
-
 <section id="tools" class="view">
-
  <div class="section"><h3>جعبه ابزار</h3><small>ابزارهای کاربردی</small></div>
-
  <div class="glass panel">
-
   <h4>تبدیل واحد طول</h4>
-
   <div class="row"><input id="unitValue" type="number" placeholder="مقدار"><select id="unitFrom"><option value="m">متر</option><option value="km">کیلومتر</option><option value="cm">سانتی‌متر</option><option value="mm">میلی‌متر</option></select></div>
-
   <div class="row" style="margin-top:9px"><select id="unitTo"><option value="cm">سانتی‌متر</option><option value="m">متر</option><option value="km">کیلومتر</option><option value="mm">میلی‌متر</option></select><button class="btn" onclick="convert()">تبدیل</button></div>
-
-  <div class="result" id="unitResult">—</div>
-
-  <hr>
-
+  <div class="result" id="unitResult">—</div><hr>
   <h4>تایمر</h4>
-
   <div class="row"><input id="timerMin" type="number" min="1" placeholder="دقیقه"><button class="btn" onclick="startTimer()">شروع</button><button class="ghost" onclick="stopTimer()">توقف</button></div>
-
-  <div class="result" id="timerOut">۰۰:۰۰</div>
-
-  <hr>
-
+  <div class="result" id="timerOut">۰۰:۰۰</div><hr>
   <h4>کرنومتر</h4>
-
   <div class="row" style="flex-wrap:wrap"><div class="result" id="swOut">۰۰:۰۰.۰</div><button class="btn" onclick="swStart()">شروع</button><button class="ghost" onclick="swStop()">توقف</button><button class="ghost" onclick="swReset()">ریست</button></div>
-
  </div>
-
 </section>
-
 <section id="fun" class="view">
-
  <div class="section"><h3>سرگرمی‌ها</h3><small>بازی کن و لذت ببر</small></div>
-
- <div class="glass panel game">
-
-  <h3>حدس عدد</h3><p class="muted">یک عدد بین ۱ تا ۲۰ انتخاب کردم.</p>
-
-  <div class="row"><input id="guess" type="number" min="1" max="20" placeholder="حدست؟"><button class="btn" onclick="guessNumber()">حدس</button></div>
-
-  <div class="result" id="guessOut">؟</div><button class="ghost" onclick="newGuess()">بازی جدید</button>
-
- </div>
-
- <div class="glass panel game">
-
-  <h3>سنگ، کاغذ، قیچی</h3>
-
-  <div class="row" style="justify-content:center;flex-wrap:wrap">
-
-   <button class="ghost" onclick="rps('سنگ')">🪨 سنگ</button>
-
-   <button class="ghost" onclick="rps('کاغذ')">📄 کاغذ</button>
-
-   <button class="ghost" onclick="rps('قیچی')">✂️ قیچی</button>
-
-  </div>
-
-  <div class="result" id="rpsOut">انتخاب کن!</div>
-
- </div>
-
- <div class="glass panel game">
-
-  <h3>بازی حافظه</h3><p class="muted">کارت‌های یکسان رو پیدا کن.</p>
-
-  <div class="gamegrid" id="memoryGrid"></div>
-
-  <p class="muted" id="memoryStatus">۰ جفت پیدا شده</p>
-
-  <button class="ghost" onclick="newMemory()">شروع دوباره</button>
-
- </div>
-
- <div class="glass panel game">
-
-  <h3>تاس مجازی</h3><div class="big" id="dice">⚄</div>
-
-  <button class="btn" onclick="rollDice()">انداختن تاس</button>
-
- </div>
-
- <div class="glass panel game">
-
-  <h3>شیر یا خط</h3><div class="big" id="coin">🪙</div>
-
-  <button class="btn" onclick="flipCoin()">پرتاب سکه</button>
-
- </div>
-
- <div class="glass panel game">
-
-  <h3>سرعت واکنش</h3>
-
-  <p class="muted" id="reactionMsg">وقتی دکمه سبز شد سریع لمسش کن.</p>
-
-  <button class="btn" id="reactionBtn" onclick="reaction()">شروع تست</button>
-
- </div>
-
+ <div class="glass panel game"><h3>حدس عدد</h3><p class="muted">یک عدد بین ۱ تا ۲۰ انتخاب کردم.</p><div class="row"><input id="guess" type="number" min="1" max="20" placeholder="حدست؟"><button class="btn" onclick="guessNumber()">حدس</button></div><div class="result" id="guessOut">؟</div><button class="ghost" onclick="newGuess()">بازی جدید</button></div>
+ <div class="glass panel game"><h3>سنگ، کاغذ، قیچی</h3><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="ghost" onclick="rps('سنگ')">🪨 سنگ</button><button class="ghost" onclick="rps('کاغذ')">📄 کاغذ</button><button class="ghost" onclick="rps('قیچی')">✂️ قیچی</button></div><div class="result" id="rpsOut">انتخاب کن!</div></div>
+ <div class="glass panel game"><h3>بازی حافظه</h3><p class="muted">کارت‌های یکسان رو پیدا کن.</p><div class="gamegrid" id="memoryGrid"></div><p class="muted" id="memoryStatus">۰ جفت پیدا شده</p><button class="ghost" onclick="newMemory()">شروع دوباره</button></div>
+ <div class="glass panel game"><h3>تاس مجازی</h3><div class="big" id="dice">⚄</div><button class="btn" onclick="rollDice()">انداختن تاس</button></div>
+ <div class="glass panel game"><h3>شیر یا خط</h3><div class="big" id="coin">🪙</div><button class="btn" onclick="flipCoin()">پرتاب سکه</button></div>
+ <div class="glass panel game"><h3>سرعت واکنش</h3><p class="muted" id="reactionMsg">وقتی دکمه سبز شد سریع لمسش کن.</p><button class="btn" id="reactionBtn" onclick="reaction()">شروع تست</button></div>
 </section>
-
 <section id="notes" class="view">
-
  <div class="section"><h3>یادداشت‌ها</h3><small>ذخیره روی دستگاه</small></div>
-
- <div class="glass panel">
-
-  <textarea id="noteInput" placeholder="یادداشت جدیدت رو بنویس..."></textarea>
-
-  <button class="btn" style="width:100%;margin-top:10px" onclick="saveNote()">ذخیره</button>
-
-  <div class="list" id="notesList" style="margin-top:14px"></div>
-
- </div>
-
+ <div class="glass panel"><textarea id="noteInput" placeholder="یادداشت جدیدت رو بنویس..."></textarea><button class="btn" style="width:100%;margin-top:10px" onclick="saveNote()">ذخیره</button><div class="list" id="notesList" style="margin-top:14px"></div></div>
 </section>
-
 <div class="footer">ساخته شده توسط <span>کیان</span> ✦</div>
-
 </main>
-
 </div>
-
-<nav class="nav">
-
- <div class="navin">
-
-  <button class="active" data-page="home" onclick="go('home')">
-
-   <svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
-
-   <span>خانه</span>
-
-  </button>
-
-  <button data-page="calendar" onclick="go('calendar')">
-
-   <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg>
-
-   <span>تقویم</span>
-
-  </button>
-
-  <button data-page="calculator" onclick="go('calculator')">
-
-   <svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h.01M12 18.5h.01M16 18.5h.01"/></svg>
-
-   <span>حسابگر</span>
-
-  </button>
-
-  <button data-page="tools" onclick="go('tools')">
-
-   <svg viewBox="0 0 24 24"><path d="M14.5 6.5a5 5 0 0 0-6.8 6.8L3 18l3 3 4.7-4.7a5 5 0 0 0 6.8-6.8l-3.1 3.1-3-3z"/><path d="m15.5 4.5 4 4"/></svg>
-
-   <span>ابزارها</span>
-
-  </button>
-
-  <button data-page="fun" onclick="go('fun')">
-
-   <svg viewBox="0 0 24 24"><path d="m12 2.8 2.4 6.8 6.8 2.4-6.8 2.4-2.4 6.8-2.4-6.8-6.8-2.4 6.8-2.4z"/><path d="m19 2 .7 2.3L22 5l-2.3.7L19 8l-.7-2.3L16 5l2.3-.7z"/></svg>
-
-   <span>سرگرمی</span>
-
-  </button>
-
- </div>
-
-</nav>
-
+<nav class="nav"><div class="navin">
+ <button class="active" data-page="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg><span>خانه</span></button>
+ <button data-page="calendar" onclick="go('calendar')"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>تقویم</span></button>
+ <button data-page="calculator" onclick="go('calculator')"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h.01M12 18.5h.01M16 18.5h.01"/></svg><span>حسابگر</span></button>
+ <button data-page="tools" onclick="go('tools')"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a5 5 0 0 0-6.8 6.8L3 18l3 3 4.7-4.7a5 5 0 0 0 6.8-6.8l-3.1 3.1-3-3z"/><path d="m15.5 4.5 4 4"/></svg><span>ابزارها</span></button>
+ <button data-page="fun" onclick="go('fun')"><svg viewBox="0 0 24 24"><path d="m12 2.8 2.4 6.8 6.8 2.4-6.8 2.4-2.4 6.8-2.4-6.8-6.8-2.4 6.8-2.4z"/><path d="m19 2 .7 2.3L22 5l-2.3.7L19 8l-.7-2.3L16 5l2.3-.7z"/></svg><span>سرگرمی</span></button>
+</div></nav>
 <div class="toast" id="toast"></div>
-
 <script>
-
 const $=id=>document.getElementById(id);
-
 function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
-
-function escapeHTML(s){
-
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-}
-
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 let toastTimer;
-
-function toast(t){
-
- const x=$('toast');x.textContent=t;x.classList.add('show');
-
- clearTimeout(toastTimer);
-
- toastTimer=setTimeout(()=>x.classList.remove('show'),2200);
-
-}
-
-function jalali(d){
-
- return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).format(d);
-
-}
-
-function jp(d){
-
- const p={};
-
- new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{
-
-  year:'numeric',month:'numeric',day:'numeric'
-
- }).formatToParts(d).forEach(x=>p[x.type]=x.value);
-
- return {y:Number(p.year),m:Number(p.month),d:Number(p.day)};
-
-}
-
-function clock(){
-
- const d=new Date();
-
- $('clock').textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);
-
- $('today').textContent=jalali(d);
-
-}
-
+function toast(t){const x=$('toast');x.textContent=t;x.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.classList.remove('show'),2200)}
+function jalali(d){return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).format(d)}
+function jp(d){const p={};new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d).forEach(x=>p[x.type]=x.value);return {y:Number(p.year),m:Number(p.month),d:Number(p.day)}}
+function clock(){const d=new Date();$('clock').textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);$('today').textContent=jalali(d)}
 clock();setInterval(clock,1000);
-
-function go(id){
-
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
-
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
-
- if(id==='calendar')renderCalendar();
-
- if(id==='notes')renderNotes();
-
- window.scrollTo({top:0,behavior:'smooth'});
-
-}
-
-/* Persian calendar */
-
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='calendar')renderCalendar();if(id==='notes')renderNotes();window.scrollTo({top:0,behavior:'smooth'})}
 let selected=new Date(),cursor=new Date(),events={};
-
-try{events=JSON.parse(localStorage.getItem('kairoEvents')||'{}')||{};}catch(e){events={};}
-
+try{events=JSON.parse(localStorage.getItem('kairoEvents')||'{}')||{}}catch(e){events={}}
 const week=['ش','ی','د','س','چ','پ','ج'];
-
-function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-
-function findJalaliMonthStart(anchor){
-
- const target=jp(anchor);
-
- for(let offset=-20;offset<=20;offset++){
-
-  const d=new Date(anchor);d.setDate(anchor.getDate()+offset);
-
-  const p=jp(d);
-
-  if(p.y===target.y&&p.m===target.m&&p.d===1)return d;
-
- }
-
- return new Date(anchor);
-
-}
-
+function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function findJalaliMonthStart(anchor){const target=jp(anchor);for(let offset=-20;offset<=20;offset++){const d=new Date(anchor);d.setDate(anchor.getDate()+offset);const p=jp(d);if(p.y===target.y&&p.m===target.m&&p.d===1)return d}return new Date(anchor)}
 function renderCalendar(){
-
  $('week').innerHTML=week.map(x=>'<div>'+x+'</div>').join('');
-
  const first=findJalaliMonthStart(cursor),start=jp(first);
-
  $('monthTitle').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long'}).format(first);
-
  let html='',offset=(first.getDay()+1)%7;
-
  for(let i=0;i<offset;i++)html+='<div></div>';
-
- for(let i=0;i<42-offset;i++){
-
-  const d=new Date(first);d.setDate(first.getDate()+i);
-
-  const p=jp(d);
-
-  if(p.y!==start.y||p.m!==start.m)break;
-
-  const k=key(d);
-
-  html+=`<button class="day ${k===key(new Date())?'today':''} ${k===key(selected)?'selected':''} ${events[k]?.length?'has':''}" onclick="selectDate('${k}')">${fa(p.d)}</button>`;
-
- }
-
- $('days').innerHTML=html;showEvents();
-
+ for(let i=0;i<42-offset;i++){const d=new Date(first);d.setDate(first.getDate()+i);const p=jp(d);if(p.y!==start.y||p.m!==start.m)break;const k=key(d);html+=`<button class="day ${k===key(new Date())?'today':''} ${k===key(selected)?'selected':''} ${events[k]?.length?'has':''}" onclick="selectDate('${k}')">${fa(p.d)}</button>`}
+ $('days').innerHTML=html;showEvents()
 }
-
-function monthChange(n){
-
- const first=findJalaliMonthStart(cursor);
-
- const next=new Date(first);next.setDate(first.getDate()+(n*35));
-
- cursor=next;renderCalendar();
-
-}
-
-function selectDate(k){
-
- const [y,m,d]=k.split('-').map(Number);
-
- selected=new Date(y,m-1,d);renderCalendar();
-
-}
-
-function showEvents(){
-
- const k=key(selected),a=events[k]||[];
-
- $('selectedTitle').textContent='رویدادهای '+jalali(selected);
-
- $('gregDate').textContent=new Intl.DateTimeFormat('fa-IR').format(selected);
-
- $('eventList').innerHTML=a.length?
-
-  a.map((t,i)=>`<div class="item"><div class="grow">${escapeHTML(t)}</div><button class="danger" onclick="delEvent(${i})">حذف</button></div>`).join(''):
-
-  '<small class="muted">رویدادی ثبت نشده.</small>';
-
-}
-
-function addEvent(){
-
- const t=$('eventText').value.trim();if(!t)return;
-
- const k=key(selected);events[k]=events[k]||[];events[k].push(t);
-
- localStorage.setItem('kairoEvents',JSON.stringify(events));
-
- $('eventText').value='';renderCalendar();toast('رویداد ثبت شد');
-
-}
-
-function delEvent(i){
-
- events[key(selected)].splice(i,1);
-
- localStorage.setItem('kairoEvents',JSON.stringify(events));renderCalendar();
-
-}
-
-/* Calculator */
-
+function monthChange(n){const first=findJalaliMonthStart(cursor);const next=new Date(first);next.setDate(first.getDate()+(n*35));cursor=next;renderCalendar()}
+function selectDate(k){const [y,m,d]=k.split('-').map(Number);selected=new Date(y,m-1,d);renderCalendar()}
+function showEvents(){const k=key(selected),a=events[k]||[];$('selectedTitle').textContent='رویدادهای '+jalali(selected);$('gregDate').textContent=new Intl.DateTimeFormat('fa-IR').format(selected);$('eventList').innerHTML=a.length?a.map((t,i)=>`<div class="item"><div class="grow">${escapeHTML(t)}</div><button class="danger" onclick="delEvent(${i})">حذف</button></div>`).join(''):'<small class="muted">رویدادی ثبت نشده.</small>'}
+function addEvent(){const t=$('eventText').value.trim();if(!t)return;const k=key(selected);events[k]=events[k]||[];events[k].push(t);localStorage.setItem('kairoEvents',JSON.stringify(events));$('eventText').value='';renderCalendar();toast('رویداد ثبت شد')}
+function delEvent(i){events[key(selected)].splice(i,1);localStorage.setItem('kairoEvents',JSON.stringify(events));renderCalendar()}
 let expr='',scientific=false;
-
-function drawCalc(){
-
- const a=scientific?
-
- ['sin','cos','tan','÷','AC','(',')','×','7','8','9','−','4','5','6','+','1','2','3','√','0','.','⌫','=']:
-
- ['AC','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='];
-
- $('calcKeys').innerHTML=a.map(k=>`<button class="key ${['÷','×','−','+','sin','cos','tan','√'].includes(k)?'op':''} ${k==='='?'eq':''} ${k==='0'?'wide':''}" onclick="calcPress('${k}')">${k}</button>`).join('');
-
-}
-
+function drawCalc(){const a=scientific?['sin','cos','tan','÷','AC','(',')','×','7','8','9','−','4','5','6','+','1','2','3','√','0','.','⌫','=']:['AC','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='];$('calcKeys').innerHTML=a.map(k=>`<button class="key ${['÷','×','−','+','sin','cos','tan','√'].includes(k)?'op':''} ${k==='='?'eq':''} ${k==='0'?'wide':''}" onclick="calcPress('${k}')">${k}</button>`).join('')}
 function calcPress(k){
-
  const d=$('display');
-
- if(k==='AC'){expr='';d.textContent='0';return;}
-
- if(k==='⌫'){expr=expr.slice(0,-1);d.textContent=expr||'0';return;}
-
- if(k==='±'){expr=expr.startsWith('-')?expr.slice(1):'-'+expr;d.textContent=expr;return;}
-
- if(k==='='){
-
-  try{
-
-   const s=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/%/g,'/100');
-
-   if(!/^[0-9+\-*/().\s]+$/.test(s))throw Error();
-
-   const v=Function('"use strict";return ('+s+')')();
-
-   if(!Number.isFinite(v))throw Error();
-
-   expr=String(Number(v.toFixed(8)));d.textContent=expr;
-
-  }catch(e){expr='';d.textContent='خطا';}
-
-  return;
-
- }
-
- if(['sin','cos','tan','√'].includes(k)){
-
-  const n=Number(expr||0);
-
-  const v=k==='√'?Math.sqrt(n):Math[k](n*Math.PI/180);
-
-  if(!Number.isFinite(v)){expr='';d.textContent='خطا';return;}
-
-  expr=String(Number(v.toFixed(8)));d.textContent=expr;return;
-
- }
-
- expr+=k;d.textContent=expr;
-
+ if(k==='AC'){expr='';d.textContent='0';return}
+ if(k==='⌫'){expr=expr.slice(0,-1);d.textContent=expr||'0';return}
+ if(k==='±'){expr=expr.startsWith('-')?expr.slice(1):'-'+expr;d.textContent=expr;return}
+ if(k==='='){try{const s=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/%/g,'/100');if(!/^[0-9+\-*/().\s]+$/.test(s))throw Error();const v=Function('"use strict";return ('+s+')')();if(!Number.isFinite(v))throw Error();expr=String(Number(v.toFixed(8)));d.textContent=expr}catch(e){expr='';d.textContent='خطا'}return}
+ if(['sin','cos','tan','√'].includes(k)){const n=Number(expr||0),v=k==='√'?Math.sqrt(n):Math[k](n*Math.PI/180);if(!Number.isFinite(v)){expr='';d.textContent='خطا';return}expr=String(Number(v.toFixed(8)));d.textContent=expr;return}
+ expr+=k;d.textContent=expr
 }
-
-function toggleSci(){
-
- scientific=!scientific;drawCalc();
-
- toast(scientific?'حالت علمی فعال شد':'حالت عادی فعال شد');
-
-}
-
+function toggleSci(){scientific=!scientific;drawCalc();toast(scientific?'حالت علمی فعال شد':'حالت عادی فعال شد')}
 drawCalc();
-
-/* Weather placeholder */
-
-function weather(){
-
- const c=$('city').value.trim();
-
- if(!c){toast('نام شهر را وارد کن');return;}
-
- $('weatherOut').innerHTML='<div class="big">🌐</div><b>'+escapeHTML(c)+'</b><p class="muted">برای نمایش دمای واقعی باید سرویس هواشناسی آنلاین متصل شود.</p>';
-
-}
-
-/* Tools */
-
-function convert(){
-
- const raw=$('unitValue').value;if(raw==='')return;
-
- const n=Number(raw),f={m:1,km:1000,cm:.01,mm:.001};
-
- const value=n*f[$('unitFrom').value]/f[$('unitTo').value];
-
- $('unitResult').textContent=fa(Number(value.toPrecision(8)));
-
-}
-
+function weather(){const c=$('city').value.trim();if(!c){toast('نام شهر را وارد کن');return}$('weatherOut').innerHTML='<div class="big">🌐</div><b>'+escapeHTML(c)+'</b><p class="muted">برای نمایش دمای واقعی باید سرویس هواشناسی آنلاین متصل شود.</p>'}
+function convert(){const raw=$('unitValue').value;if(raw==='')return;const n=Number(raw),f={m:1,km:1000,cm:.01,mm:.001};const value=n*f[$('unitFrom').value]/f[$('unitTo').value];$('unitResult').textContent=fa(Number(value.toPrecision(8)))}
 let timerId=null,left=0;
-
-function startTimer(){
-
- stopTimer();const m=Number($('timerMin').value);
-
- if(!Number.isFinite(m)||m<=0){toast('مدت زمان را وارد کن');return;}
-
- left=Math.floor(m*60);tick();
-
- timerId=setInterval(()=>{
-
-  left--;tick();
-
-  if(left<=0){stopTimer();toast('زمان تمام شد!');}
-
- },1000);
-
-}
-
-function tick(){
-
- $('timerOut').textContent=fa(String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0'));
-
-}
-
-function stopTimer(){clearInterval(timerId);timerId=null;}
-
+function startTimer(){stopTimer();const m=Number($('timerMin').value);if(!Number.isFinite(m)||m<=0){toast('مدت زمان را وارد کن');return}left=Math.floor(m*60);tick();timerId=setInterval(()=>{left--;tick();if(left<=0){stopTimer();toast('زمان تمام شد!')}},1000)}
+function tick(){$('timerOut').textContent=fa(String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0'))}
+function stopTimer(){clearInterval(timerId);timerId=null}
 let swId=null,swBase=0,swElapsed=0;
-
-function swStart(){
-
- if(swId)return;
-
- swBase=Date.now()-swElapsed;
-
- swId=setInterval(()=>{
-
-  swElapsed=Date.now()-swBase;
-
-  $('swOut').textContent=fa((swElapsed/1000).toFixed(1));
-
- },100);
-
-}
-
-function swStop(){clearInterval(swId);swId=null;}
-
-function swReset(){swStop();swElapsed=0;$('swOut').textContent='۰۰:۰۰.۰';}
-
-/* Number guessing */
-
+function swStart(){if(swId)return;swBase=Date.now()-swElapsed;swId=setInterval(()=>{swElapsed=Date.now()-swBase;$('swOut').textContent=fa((swElapsed/1000).toFixed(1))},100)}
+function swStop(){clearInterval(swId);swId=null}
+function swReset(){swStop();swElapsed=0;$('swOut').textContent='۰۰:۰۰.۰'}
 let secret=Math.ceil(Math.random()*20);
-
-function newGuess(){
-
- secret=Math.ceil(Math.random()*20);$('guess').value='';
-
- $('guessOut').textContent='عدد جدید انتخاب شد!';
-
-}
-
-function guessNumber(){
-
- const n=Number($('guess').value);
-
- if(!Number.isInteger(n)||n<1||n>20){toast('یک عدد بین ۱ تا ۲۰ وارد کن');return;}
-
- $('guessOut').textContent=n===secret?'درست گفتی! 🎉':n<secret?'بزرگ‌تره!':'کوچک‌تره!';
-
-}
-
-/* Rock paper scissors */
-
-function rps(user){
-
- const a=['سنگ','کاغذ','قیچی'],bot=a[Math.floor(Math.random()*3)];
-
- let result;
-
- if(user===bot)result='مساوی شد!';
-
- else if((user==='سنگ'&&bot==='قیچی')||(user==='کاغذ'&&bot==='سنگ')||(user==='قیچی'&&bot==='کاغذ'))result='تو بردی! 🎉';
-
- else result='این بار KAIRO برد!';
-
- $('rpsOut').textContent='تو: '+user+' | KAIRO: '+bot+' — '+result;
-
-}
-
-/* Memory game */
-
+function newGuess(){secret=Math.ceil(Math.random()*20);$('guess').value='';$('guessOut').textContent='عدد جدید انتخاب شد!'}
+function guessNumber(){const n=Number($('guess').value);if(!Number.isInteger(n)||n<1||n>20){toast('یک عدد بین ۱ تا ۲۰ وارد کن');return}$('guessOut').textContent=n===secret?'درست گفتی! 🎉':n<secret?'بزرگ‌تره!':'کوچک‌تره!'}
+function rps(user){const a=['سنگ','کاغذ','قیچی'],bot=a[Math.floor(Math.random()*3)];let result;if(user===bot)result='مساوی شد!';else if((user==='سنگ'&&bot==='قیچی')||(user==='کاغذ'&&bot==='سنگ')||(user==='قیچی'&&bot==='کاغذ'))result='تو بردی! 🎉';else result='این بار KAIRO برد!';$('rpsOut').textContent='تو: '+user+' | KAIRO: '+bot+' — '+result}
 let cards=[],opened=[],matched=0,lock=false;
-
-function newMemory(){
-
- const icons=['🌙','🚀','🎧','🌈','⚡','🎮','🪐','💎'];
-
- cards=[...icons,...icons].sort(()=>Math.random()-.5);
-
- opened=[];matched=0;lock=false;
-
- $('memoryStatus').textContent='۰ جفت پیدا شده';
-
- $('memoryGrid').innerHTML=cards.map((v,i)=>`<button class="memory" id="mem${i}" onclick="flipMemory(${i})">?</button>`).join('');
-
-}
-
-function flipMemory(i){
-
- const el=$('mem'+i);
-
- if(lock||opened.includes(i)||!el||el.textContent!=='?')return;
-
- el.textContent=cards[i];opened.push(i);
-
- if(opened.length===2){
-
-  lock=true;const [a,b]=opened;
-
-  if(cards[a]===cards[b]){
-
-   matched++;opened=[];lock=false;
-
-   $('memoryStatus').textContent=fa(matched)+' جفت پیدا شده';
-
-   if(matched===8)toast('آفرین! همه کارت‌ها رو پیدا کردی 🎉');
-
-  }else{
-
-   setTimeout(()=>{
-
-    $('mem'+a).textContent='?';$('mem'+b).textContent='?';
-
-    opened=[];lock=false;
-
-   },750);
-
-  }
-
- }
-
-}
-
+function newMemory(){const icons=['🌙','🚀','🎧','🌈','⚡','🎮','🪐','💎'];cards=[...icons,...icons].sort(()=>Math.random()-.5);opened=[];matched=0;lock=false;$('memoryStatus').textContent='۰ جفت پیدا شده';$('memoryGrid').innerHTML=cards.map((v,i)=>`<button class="memory" id="mem${i}" onclick="flipMemory(${i})">?</button>`).join('')}
+function flipMemory(i){const el=$('mem'+i);if(lock||opened.includes(i)||!el||el.textContent!=='?')return;el.textContent=cards[i];opened.push(i);if(opened.length===2){lock=true;const [a,b]=opened;if(cards[a]===cards[b]){matched++;opened=[];lock=false;$('memoryStatus').textContent=fa(matched)+' جفت پیدا شده';if(matched===8)toast('آفرین! همه کارت‌ها رو پیدا کردی 🎉')}else{setTimeout(()=>{$('mem'+a).textContent='?';$('mem'+b).textContent='?';opened=[];lock=false},750)}}}
 newMemory();
-
-function rollDice(){$('dice').textContent=fa(1+Math.floor(Math.random()*6));}
-
-function flipCoin(){$('coin').textContent=Math.random()>.5?'شیر 🦁':'خط ✨';}
-
-/* Reaction test */
-
+function rollDice(){$('dice').textContent=fa(1+Math.floor(Math.random()*6))}
+function flipCoin(){$('coin').textContent=Math.random()>.5?'شیر 🦁':'خط ✨'}
 let reactionState=0,reactionTimeout=null,reactionStart=0;
-
-function reaction(){
-
- const b=$('reactionBtn');
-
- if(reactionState===0){
-
-  reactionState=1;b.textContent='صبر کن...';b.style.background='#795b25';
-
-  $('reactionMsg').textContent='وقتی سبز شد لمس کن!';
-
-  reactionTimeout=setTimeout(()=>{
-
-   reactionState=2;reactionStart=performance.now();
-
-   b.textContent='الان لمس کن!';b.style.background='#087b53';
-
-  },1200+Math.random()*3000);
-
- }else if(reactionState===1){
-
-  clearTimeout(reactionTimeout);reactionState=0;
-
-  b.textContent='شروع تست';b.style.background='';
-
-  $('reactionMsg').textContent='زود زدی! دوباره امتحان کن.';
-
- }else{
-
-  const t=Math.round(performance.now()-reactionStart);
-
-  reactionState=0;b.textContent='دوباره امتحان';b.style.background='';
-
-  $('reactionMsg').textContent='زمان واکنشت: '+fa(t)+' میلی‌ثانیه';
-
- }
-
-}
-
-/* Notes */
-
+function reaction(){const b=$('reactionBtn');if(reactionState===0){reactionState=1;b.textContent='صبر کن...';b.style.background='#795b25';$('reactionMsg').textContent='وقتی سبز شد لمس کن!';reactionTimeout=setTimeout(()=>{reactionState=2;reactionStart=performance.now();b.textContent='الان لمس کن!';b.style.background='#087b53'},1200+Math.random()*3000)}else if(reactionState===1){clearTimeout(reactionTimeout);reactionState=0;b.textContent='شروع تست';b.style.background='';$('reactionMsg').textContent='زود زدی! دوباره امتحان کن.'}else{const t=Math.round(performance.now()-reactionStart);reactionState=0;b.textContent='دوباره امتحان';b.style.background='';$('reactionMsg').textContent='زمان واکنشت: '+fa(t)+' میلی‌ثانیه'}}
 let notes=[];
-
-try{notes=JSON.parse(localStorage.getItem('kairoNotes')||'[]')||[];}catch(e){notes=[];}
-
-function saveNote(){
-
- const t=$('noteInput').value.trim();if(!t)return;
-
- notes.unshift(t);localStorage.setItem('kairoNotes',JSON.stringify(notes));
-
- $('noteInput').value='';renderNotes();toast('یادداشت ذخیره شد');
-
-}
-
-function renderNotes(){
-
- $('notesList').innerHTML=notes.length?
-
-  notes.map((n,i)=>`<div class="item"><div class="grow">${escapeHTML(n)}</div><button class="danger" onclick="delNote(${i})">حذف</button></div>`).join(''):
-
-  '<small class="muted">هنوز یادداشتی نداری.</small>';
-
-}
-
-function delNote(i){
-
- notes.splice(i,1);localStorage.setItem('kairoNotes',JSON.stringify(notes));renderNotes();
-
-}
-
-/* Liquid Glass interactions */
-
+try{notes=JSON.parse(localStorage.getItem('kairoNotes')||'[]')||[]}catch(e){notes=[]}
+function saveNote(){const t=$('noteInput').value.trim();if(!t)return;notes.unshift(t);localStorage.setItem('kairoNotes',JSON.stringify(notes));$('noteInput').value='';renderNotes();toast('یادداشت ذخیره شد')}
+function renderNotes(){$('notesList').innerHTML=notes.length?notes.map((n,i)=>`<div class="item"><div class="grow">${escapeHTML(n)}</div><button class="danger" onclick="delNote(${i})">حذف</button></div>`).join(''):'<small class="muted">هنوز یادداشتی نداری.</small>'}
+function delNote(i){notes.splice(i,1);localStorage.setItem('kairoNotes',JSON.stringify(notes));renderNotes()}
 document.addEventListener('click',function(e){
-
- const target=e.target.closest('button');
-
- if(!target)return;
-
- const rect=target.getBoundingClientRect();
-
- const ripple=document.createElement('span');
-
- const size=Math.max(rect.width,rect.height);
-
- ripple.className='ripple';
-
- ripple.style.width=size+'px';
-
- ripple.style.height=size+'px';
-
- ripple.style.left=(e.clientX-rect.left-size/2)+'px';
-
- ripple.style.top=(e.clientY-rect.top-size/2)+'px';
-
- target.appendChild(ripple);
-
- setTimeout(()=>ripple.remove(),700);
-
- for(let i=0;i<5;i++){
-
-  const p=document.createElement('span');
-
-  p.className='particle';
-
-  p.style.left=e.clientX+'px';
-
-  p.style.top=e.clientY+'px';
-
-  p.style.setProperty('--x',(Math.random()*90-45)+'px');
-
-  p.style.setProperty('--y',(Math.random()*90-45)+'px');
-
-  document.body.appendChild(p);
-
-  setTimeout(()=>p.remove(),750);
-
- }
-
+ const target=e.target.closest('button');if(!target)return;
+ const rect=target.getBoundingClientRect(),ripple=document.createElement('span'),size=Math.max(rect.width,rect.height);
+ ripple.className='ripple';ripple.style.width=size+'px';ripple.style.height=size+'px';
+ ripple.style.left=(e.clientX-rect.left-size/2)+'px';ripple.style.top=(e.clientY-rect.top-size/2)+'px';
+ target.appendChild(ripple);setTimeout(()=>ripple.remove(),700);
+ for(let i=0;i<5;i++){const p=document.createElement('span');p.className='particle';p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';p.style.setProperty('--x',(Math.random()*90-45)+'px');p.style.setProperty('--y',(Math.random()*90-45)+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),750)}
 });
-
-/* Pointer light on cards */
-
 document.querySelectorAll('.tile,.panel,.hero').forEach(el=>{
-
- el.addEventListener('pointermove',e=>{
-
-  const r=el.getBoundingClientRect();
-
-  const x=((e.clientX-r.left)/r.width)*100;
-
-  const y=((e.clientY-r.top)/r.height)*100;
-
-  el.style.backgroundImage=
-
-   `radial-gradient(circle at ${x}% ${y}%,#42baff19,transparent 55%)`;
-
- });
-
- el.addEventListener('pointerleave',()=>{
-
-  el.style.backgroundImage='';
-
- });
-
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=((e.clientX-r.left)/r.width)*100,y=((e.clientY-r.top)/r.height)*100;el.style.backgroundImage=`radial-gradient(circle at ${x}% ${y}%,#42baff19,transparent 55%)`});
+ el.addEventListener('pointerleave',()=>{el.style.backgroundImage=''})
 });
-
-renderCalendar();
-
-renderNotes();
-
+renderCalendar();renderNotes();
 </script>
-
 </body>
-
 </html>
